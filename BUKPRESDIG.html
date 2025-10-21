@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Presensi Digital</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .status-hadir { background: linear-gradient(135deg, #10b981, #059669); }
+        .status-sakit { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .status-izin { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .status-alfa { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" style="font-family: 'Comic Sans MS', cursive, sans-serif;">
+  <main class="min-h-full p-4">
+   <div class="max-w-4xl mx-auto"><!-- Header -->
+    <div class="bg-gray-200 rounded-2xl card-shadow p-6 mb-6">
+     <div class="text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-gray-600 rounded-full mb-4">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+       </svg>
+      </div>
+      <h1 id="judul-presensi" class="text-4xl font-bold text-black mb-3">BUKU PRESENSI DIGITAL</h1>
+      <h2 id="nama-sekolah" class="text-2xl font-bold text-black mb-2">SMP NEGERI 189 JAKARTA</h2>
+      <p id="mata-pelajaran" class="text-xl font-bold text-black mb-3">MATA PELAJARAN SENI MUSIK</p>
+      <p id="nama-guru" class="text-lg font-bold text-black">Guru: SANTOSO PRIBADI</p>
+      <div class="flex justify-center items-center gap-4 mt-4 text-base font-bold text-black">
+       <div class="flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg><span id="tanggal-hari"></span>
+       </div>
+       <div class="flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg><span id="waktu-sekarang"></span>
+       </div>
+      </div>
+     </div>
+    </div><!-- Form Input Siswa -->
+    <div class="bg-white rounded-2xl card-shadow p-6 mb-6">
+     <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+      <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+      </svg> Tambah Presensi Siswa</h3>
+     <form id="form-presensi" class="space-y-4">
+      <div><label for="nama-siswa" class="block text-base font-medium text-gray-700 mb-2">Nama Siswa</label> <input type="text" id="nama-siswa" name="nama-siswa" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" placeholder="Masukkan nama lengkap siswa" required>
+      </div>
+      <div><label class="block text-base font-medium text-gray-700 mb-3">Status Kehadiran</label>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><label class="relative cursor-pointer"> <input type="radio" name="status" value="Hadir" class="sr-only" required>
+         <div class="status-btn p-4 rounded-lg border-2 border-gray-200 text-center transition-all hover:border-green-300 hover:bg-green-50">
+          <div class="w-8 h-8 mx-auto mb-2 bg-green-100 rounded-full flex items-center justify-center">
+           <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+           </svg>
+          </div><span class="text-base font-medium text-gray-700">Hadir</span>
+         </div></label> <label class="relative cursor-pointer"> <input type="radio" name="status" value="Sakit" class="sr-only">
+         <div class="status-btn p-4 rounded-lg border-2 border-gray-200 text-center transition-all hover:border-yellow-300 hover:bg-yellow-50">
+          <div class="w-8 h-8 mx-auto mb-2 bg-yellow-100 rounded-full flex items-center justify-center">
+           <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+           </svg>
+          </div><span class="text-base font-medium text-gray-700">Sakit</span>
+         </div></label> <label class="relative cursor-pointer"> <input type="radio" name="status" value="Izin" class="sr-only">
+         <div class="status-btn p-4 rounded-lg border-2 border-gray-200 text-center transition-all hover:border-blue-300 hover:bg-blue-50">
+          <div class="w-8 h-8 mx-auto mb-2 bg-blue-100 rounded-full flex items-center justify-center">
+           <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+           </svg>
+          </div><span class="text-base font-medium text-gray-700">Izin</span>
+         </div></label> <label class="relative cursor-pointer"> <input type="radio" name="status" value="Alfa" class="sr-only">
+         <div class="status-btn p-4 rounded-lg border-2 border-gray-200 text-center transition-all hover:border-red-300 hover:bg-red-50">
+          <div class="w-8 h-8 mx-auto mb-2 bg-red-100 rounded-full flex items-center justify-center">
+           <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+           </svg>
+          </div><span class="text-base font-medium text-gray-700">Alfa</span>
+         </div></label>
+       </div>
+      </div><button type="submit" id="btn-submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-6 rounded-lg font-medium btn-hover transition-all duration-200 flex items-center justify-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+       </svg> Tambah ke Daftar Presensi </button>
+     </form>
+    </div><!-- Statistik -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+     <div class="bg-white rounded-xl card-shadow p-4 text-center">
+      <div class="w-10 h-10 mx-auto mb-2 bg-green-100 rounded-full flex items-center justify-center">
+       <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+       </svg>
+      </div>
+      <div class="text-2xl font-bold text-green-600" id="count-hadir">
+       0
+      </div>
+      <div class="text-xs text-gray-500">
+       Hadir
+      </div>
+     </div>
+     <div class="bg-white rounded-xl card-shadow p-4 text-center">
+      <div class="w-10 h-10 mx-auto mb-2 bg-yellow-100 rounded-full flex items-center justify-center">
+       <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+       </svg>
+      </div>
+      <div class="text-2xl font-bold text-yellow-600" id="count-sakit">
+       0
+      </div>
+      <div class="text-xs text-gray-500">
+       Sakit
+      </div>
+     </div>
+     <div class="bg-white rounded-xl card-shadow p-4 text-center">
+      <div class="w-10 h-10 mx-auto mb-2 bg-blue-100 rounded-full flex items-center justify-center">
+       <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+       </svg>
+      </div>
+      <div class="text-2xl font-bold text-blue-600" id="count-izin">
+       0
+      </div>
+      <div class="text-xs text-gray-500">
+       Izin
+      </div>
+     </div>
+     <div class="bg-white rounded-xl card-shadow p-4 text-center">
+      <div class="w-10 h-10 mx-auto mb-2 bg-red-100 rounded-full flex items-center justify-center">
+       <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+       </svg>
+      </div>
+      <div class="text-2xl font-bold text-red-600" id="count-alfa">
+       0
+      </div>
+      <div class="text-xs text-gray-500">
+       Alfa
+      </div>
+     </div>
+    </div><!-- Daftar Presensi -->
+    <div class="bg-white rounded-2xl card-shadow p-6">
+     <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+      <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+      </svg> Daftar Presensi Hari Ini</h3>
+     <div id="loading-state" class="text-center py-8 text-gray-500 hidden">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500 mb-2"></div>
+      <p>Memproses data...</p>
+     </div>
+     <div id="empty-state" class="text-center py-12 text-gray-500">
+      <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+      </svg>
+      <p class="text-lg font-medium mb-2">Belum ada data presensi</p>
+      <p class="text-sm">Mulai tambahkan siswa menggunakan form di atas</p>
+     </div>
+     <div id="presensi-list" class="space-y-3"></div>
+    </div>
+   </div>
+  </main>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            judul_sekolah: "SMP NEGERI 189 JAKARTA",
+            mata_pelajaran: "MATA PELAJARAN SENI MUSIK",
+            nama_guru: "SANTOSO PRIBADI"
+        };
+
+        let currentData = [];
+        let isLoading = false;
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                currentData = data;
+                updateUI();
+                updateStatistics();
+            }
+        };
+
+        // Initialize SDK
+        async function initializeApp() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    render,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+        }
+
+        // Render function for element SDK
+        async function render(config) {
+            const namaSekolah = config.judul_sekolah || defaultConfig.judul_sekolah;
+            const mataPelajaran = config.mata_pelajaran || defaultConfig.mata_pelajaran;
+            const namaGuru = config.nama_guru || defaultConfig.nama_guru;
+
+            document.getElementById('nama-sekolah').textContent = namaSekolah;
+            document.getElementById('mata-pelajaran').textContent = mataPelajaran;
+            document.getElementById('nama-guru').textContent = namaGuru ? `Guru: ${namaGuru}` : 'Guru: -';
+        }
+
+        // Capabilities mapping
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        // Edit panel values mapping
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["judul_sekolah", config.judul_sekolah || defaultConfig.judul_sekolah],
+                ["mata_pelajaran", config.mata_pelajaran || defaultConfig.mata_pelajaran],
+                ["nama_guru", config.nama_guru || defaultConfig.nama_guru]
+            ]);
+        }
+
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const tanggal = now.toLocaleDateString('id-ID', options);
+            const waktu = now.toLocaleTimeString('id-ID');
+            
+            document.getElementById('tanggal-hari').textContent = tanggal;
+            document.getElementById('waktu-sekarang').textContent = waktu;
+        }
+
+        // Update UI with current data
+        function updateUI() {
+            const container = document.getElementById('presensi-list');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (currentData.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Sort by time (newest first)
+            const sortedData = [...currentData].sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+            
+            container.innerHTML = sortedData.map((item, index) => {
+                const statusClass = {
+                    'Hadir': 'status-hadir text-white',
+                    'Sakit': 'status-sakit text-white', 
+                    'Izin': 'status-izin text-white',
+                    'Alfa': 'status-alfa text-white'
+                }[item.status] || 'bg-gray-500 text-white';
+
+                const statusIcon = {
+                    'Hadir': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>',
+                    'Sakit': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>',
+                    'Izin': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>',
+                    'Alfa': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>'
+                }[item.status] || '';
+
+                return `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg fade-in" data-id="${item.__backendId}">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center font-semibold text-indigo-600">
+                                ${index + 1}
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${item.nama}</h4>
+                                <p class="text-sm text-gray-500">${item.tanggal} • ${item.waktu}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-4 py-2 rounded-full text-sm font-medium ${statusClass} flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    ${statusIcon}
+                                </svg>
+                                ${item.status}
+                            </span>
+                            <button onclick="hapusPresensi('${item.__backendId}')" 
+                                    class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const counts = {
+                'Hadir': 0,
+                'Sakit': 0,
+                'Izin': 0,
+                'Alfa': 0
+            };
+            
+            currentData.forEach(item => {
+                if (counts.hasOwnProperty(item.status)) {
+                    counts[item.status]++;
+                }
+            });
+            
+            document.getElementById('count-hadir').textContent = counts['Hadir'];
+            document.getElementById('count-sakit').textContent = counts['Sakit'];
+            document.getElementById('count-izin').textContent = counts['Izin'];
+            document.getElementById('count-alfa').textContent = counts['Alfa'];
+        }
+
+        // Handle form submission
+        document.getElementById('form-presensi').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (isLoading) return;
+            
+            if (currentData.length >= 999) {
+                showMessage('Batas maksimum 999 siswa telah tercapai. Silakan hapus beberapa data terlebih dahulu.', 'error');
+                return;
+            }
+            
+            const formData = new FormData(e.target);
+            const nama = formData.get('nama-siswa').trim();
+            const status = formData.get('status');
+            
+            if (!nama || !status) {
+                showMessage('Mohon lengkapi semua field yang diperlukan.', 'error');
+                return;
+            }
+            
+            setLoading(true);
+            
+            const now = new Date();
+            const presensiData = {
+                nama: nama,
+                status: status,
+                tanggal: now.toLocaleDateString('id-ID'),
+                waktu: now.toLocaleTimeString('id-ID')
+            };
+            
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(presensiData);
+                
+                if (result.isOk) {
+                    e.target.reset();
+                    showMessage(`Presensi ${nama} berhasil ditambahkan dengan status ${status}.`, 'success');
+                } else {
+                    showMessage('Gagal menyimpan data presensi. Silakan coba lagi.', 'error');
+                }
+            }
+            
+            setLoading(false);
+        });
+
+        // Delete attendance record
+        async function hapusPresensi(id) {
+            const item = currentData.find(d => d.__backendId === id);
+            if (!item) return;
+            
+            if (window.dataSdk) {
+                const result = await window.dataSdk.delete(item);
+                if (result.isOk) {
+                    showMessage(`Presensi ${item.nama} berhasil dihapus.`, 'success');
+                } else {
+                    showMessage('Gagal menghapus data presensi.', 'error');
+                }
+            }
+        }
+
+        // Set loading state
+        function setLoading(loading) {
+            isLoading = loading;
+            const btn = document.getElementById('btn-submit');
+            const loadingState = document.getElementById('loading-state');
+            
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML = `
+                    <div class="inline-block animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                    Menyimpan...
+                `;
+                loadingState.style.display = 'block';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    Tambah ke Daftar Presensi
+                `;
+                loadingState.style.display = 'none';
+            }
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 fade-in ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        // Handle radio button selection
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'status') {
+                // Reset all status buttons
+                document.querySelectorAll('.status-btn').forEach(btn => {
+                    btn.classList.remove('border-green-500', 'bg-green-50', 'border-yellow-500', 'bg-yellow-50', 
+                                        'border-blue-500', 'bg-blue-50', 'border-red-500', 'bg-red-50');
+                    btn.classList.add('border-gray-200');
+                });
+                
+                // Highlight selected status
+                const selectedBtn = e.target.parentElement.querySelector('.status-btn');
+                const status = e.target.value;
+                
+                selectedBtn.classList.remove('border-gray-200');
+                
+                switch(status) {
+                    case 'Hadir':
+                        selectedBtn.classList.add('border-green-500', 'bg-green-50');
+                        break;
+                    case 'Sakit':
+                        selectedBtn.classList.add('border-yellow-500', 'bg-yellow-50');
+                        break;
+                    case 'Izin':
+                        selectedBtn.classList.add('border-blue-500', 'bg-blue-50');
+                        break;
+                    case 'Alfa':
+                        selectedBtn.classList.add('border-red-500', 'bg-red-50');
+                        break;
+                }
+            }
+        });
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9924a3b6f4c4eb9e',t:'MTc2MTA5MDQ0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
